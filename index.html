@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quebramar Creative Studio • Arte para Jogos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Londrina+Solid:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="Style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html">Quebramar Studio</a>
+      <input id="menu" class="menu-toggle" type="checkbox" aria-label="Abrir menu">
+      <label class="burger" for="menu" aria-hidden="true"><span></span></label>
+      <nav class="nav-links" aria-label="Principal">
+        <a href="portfolio.html">Portfólio</a>
+        <a href="sobre.html">Sobre</a>
+        <a class="btn" href="contato.html">Contato</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="reveal">
+          <h1>Arte que dá vida aos seus jogos</h1>
+          <p class="lead">Estúdio de arte especializado em universos para games: concept art, personagens, ambientes e assets com identidade visual marcante.</p>
+          <div class="hero-cta">
+            <a class="btn" href="portfolio.html">Ver portfólio</a>
+            <a class="btn btn-ghost" href="contato.html">Solicitar orçamento</a>
+          </div>
+          <div class="hero-cta">
+            <span class="badge">Concept Art</span>
+            <span class="badge">Personagens</span>
+            <span class="badge">Ambientes</span>
+            <span class="badge">Assets</span>
+          </div>
+        </div>
+        <div class="reveal">
+          <div class="logo-frame">
+            <img src="assets/logo-quebramar.png" alt="Logo do estúdio" loading="eager" decoding="async" width="800" height="800">
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <h2 class="reveal">Especialidades</h2>
+        <div class="features">
+          <div class="card reveal">
+            <strong>Concept Art</strong>
+            <p>Exploração visual e direção de arte para universos originais e IPs existentes.</p>
+          </div>
+          <div class="card reveal">
+            <strong>Design de Personagens</strong>
+            <p>Silhuetas fortes, poses expressivas e variações para gameplay e marketing.</p>
+          </div>
+          <div class="card reveal">
+            <strong>Ambientes e Assets</strong>
+            <p>Cenários imersivos e bibliotecas de props otimizadas para pipelines de jogos.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container foot">
+      <span>© <span id="y"></span> Quebramar Creative Studio</span>
+      <nav>
+        <a href="portfolio.html">Portfólio</a>
+        <span> • </span>
+        <a href="sobre.html">Sobre</a>
+        <span> • </span>
+        <a href="contato.html">Contato</a>
+      </nav>
+    </div>
+  </footer>
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+    const observer = new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-visible')}})},{threshold:.2});
+    document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+  </script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contato • Quebramar Creative Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Londrina+Solid:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="Style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html">Quebramar Studio</a>
+      <input id="menu" class="menu-toggle" type="checkbox" aria-label="Abrir menu">
+      <label class="burger" for="menu" aria-hidden="true"><span></span></label>
+      <nav class="nav-links" aria-label="Principal">
+        <a href="portfolio.html">Portfólio</a>
+        <a href="sobre.html">Sobre</a>
+        <a class="btn" href="contato.html">Contato</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="section">
+      <div class="container">
+        <h2 class="reveal">Vamos conversar</h2>
+        <p class="lead reveal">Conte sobre seu projeto de jogo. Retornamos com orçamento e disponibilidade.</p>
+        <form class="contact reveal" id="contact-form" novalidate>
+          <div class="field">
+            <label for="nome">Nome</label>
+            <input id="nome" name="nome" type="text" required placeholder="Seu nome">
+          </div>
+          <div class="field">
+            <label for="email">E-mail</label>
+            <input id="email" name="email" type="email" required placeholder="voce@email.com">
+          </div>
+          <div class="field">
+            <label for="assunto">Assunto</label>
+            <input id="assunto" name="assunto" type="text" required placeholder="Tema do projeto">
+          </div>
+          <div class="field">
+            <label for="mensagem">Mensagem</label>
+            <textarea id="mensagem" name="mensagem" rows="6" required placeholder="Conte-nos sobre o escopo, referências e prazos"></textarea>
+            <span class="helper">Inclua links ou anexos quando respondermos por e-mail.</span>
+          </div>
+          <div class="form-actions">
+            <button class="btn" type="submit">Enviar</button>
+            <span id="form-status" class="helper" aria-live="polite"></span>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container foot">
+      <span>© <span id="y"></span> Quebramar Creative Studio</span>
+      <nav>
+        <a href="portfolio.html">Portfólio</a>
+        <span> • </span>
+        <a href="sobre.html">Sobre</a>
+        <span> • </span>
+        <a href="contato.html">Contato</a>
+      </nav>
+    </div>
+  </footer>
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+    const observer = new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-visible')}})},{threshold:.2});
+    document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+    const form=document.getElementById('contact-form');const statusEl=document.getElementById('form-status');form.addEventListener('submit',e=>{e.preventDefault();const data=new FormData(form);const name=data.get('nome');const email=data.get('email');const msg=data.get('mensagem');if(!name||!email||!msg){statusEl.textContent='Preencha os campos obrigatórios.';return}statusEl.textContent='Enviado com sucesso. Entraremos em contato por e-mail.';form.reset()});
+  </script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sobre • Quebramar Creative Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Londrina+Solid:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="Style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html">Quebramar Studio</a>
+      <input id="menu" class="menu-toggle" type="checkbox" aria-label="Abrir menu">
+      <label class="burger" for="menu" aria-hidden="true"><span></span></label>
+      <nav class="nav-links" aria-label="Principal">
+        <a href="portfolio.html">Portfólio</a>
+        <a href="sobre.html">Sobre</a>
+        <a class="btn" href="contato.html">Contato</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="section">
+      <div class="container">
+        <h2 class="reveal">Quem somos</h2>
+        <p class="lead reveal">Estúdio independente voltado para arte de jogos. Combinamos direção de arte forte e execução cuidadosa para dar vida a mundos, personagens e histórias.</p>
+        <div class="team">
+          <div class="member reveal">
+            <div class="avatar"></div>
+            <strong>Direção de Arte</strong>
+            <p>Coordenação visual de projetos, estilos e pipelines.</p>
+          </div>
+          <div class="member reveal">
+            <div class="avatar"></div>
+            <strong>Personagens</strong>
+            <p>Design, turnarounds e variações para gameplay.</p>
+          </div>
+          <div class="member reveal">
+            <div class="avatar"></div>
+            <strong>Ambientes</strong>
+            <p>Concepção de cenários, composições e props.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container foot">
+      <span>© <span id="y"></span> Quebramar Creative Studio</span>
+      <nav>
+        <a href="portfolio.html">Portfólio</a>
+        <span> • </span>
+        <a href="sobre.html">Sobre</a>
+        <span> • </span>
+        <a href="contato.html">Contato</a>
+      </nav>
+    </div>
+  </footer>
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+    const observer = new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-visible')}})},{threshold:.2});
+    document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+  </script>
+</body>
+</html>
